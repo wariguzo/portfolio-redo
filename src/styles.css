@@ -1,0 +1,194 @@
+/* Greeting typing effect */
+.greeting-section {
+  text-align: center;
+  margin: 40px 0;
+}
+.greeting-section .typing {
+  font-family: "Edu NSW ACT Cursive", cursive;
+  font-size: clamp(32px, 6vw, 48px);
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #fff;
+  display: inline-block;
+  animation: blink-caret 0.75s step-end infinite;
+}
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: #fff; }
+}
+
+
+/* Reset + base */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: "Michroma", system-ui, sans-serif; cursor: none; overflow-x: hidden; }
+
+/* Light/Dark colors + animated background */
+:root{
+  --bg-color-1: rgb(152,152,219);
+  --bg-color-2: rgb(179,93,179);
+  --bg-color-3: rgb(214,54,54);
+  --text: #111;
+}
+
+body {
+  color: #fff; /* your sections are light-on-dark */
+  animation: gradient-animation 5s infinite alternate;
+  background-color: var(--bg-color-1);
+  transition: background-color .5s ease, color .3s ease;
+}
+
+body.dark-mode{
+  --bg-color-1: rgb(30,30,50);
+  --bg-color-2: rgb(54,24,54);
+  --bg-color-3: rgb(40,15,15);
+}
+
+@keyframes gradient-animation{
+  0%{ background-color: var(--bg-color-1); }
+  50%{ background-color: var(--bg-color-2); }
+  100%{ background-color: var(--bg-color-3); }
+}
+
+/* Fancy cursor */
+#shooting-star-cursor{
+  position: fixed;
+  top:0; left:0;
+  width: 10px; height: 10px;
+  background: white;
+  box-shadow: 0 0 8px 3px #0ff, 0 0 20px 6px #0ff;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  z-index: 9999;
+  transition: transform .05s linear;
+}
+.trail{
+  position: fixed;
+  width: 8px; height: 8px;
+  background: rgba(0,255,255,.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  animation: fadeOut .5s forwards;
+}
+@keyframes fadeOut{
+  to { opacity:0; transform: scale(.2); }
+}
+
+/* Dark mode toggle button */
+#darkModeToggle{
+  position: fixed;
+  right: 16px; top: 16px;
+  z-index: 10000;
+  font: inherit;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.4);
+  background: rgba(0,0,0,.3);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+
+/* Navbar */
+nav{
+  display:flex; justify-content: space-between; align-items:center;
+  padding: 0 50px; height: 80px;
+}
+nav .left a{
+  padding: 6px 12px; border: 2px solid #fff; border-radius: 8px; margin-right: 10px;
+  display:inline-block; color:#fff; text-decoration: none;
+}
+nav .left a:hover{ background: rgba(255,255,255,.12); }
+
+/* Headshot */
+.headshot{ display:flex; justify-content:center; padding-top: 20px; }
+img{ border-radius: 50%; box-shadow: 0 0 30px #fff; transition: box-shadow .3s; }
+
+/* Hero */
+.hero-section{
+  display:flex; justify-content:space-between; align-items:center;
+  padding: 0 50px; margin: 50px 0; gap: 50px; color: #fff;
+}
+.hero-section .text{ flex:5; }
+#Title{
+  font-family: "Edu NSW ACT Cursive", cursive;
+  white-space: nowrap; overflow: hidden; border-right: 2px solid #bbb; width: fit-content;
+  animation: blink-caret .75s step-end infinite;
+  font-size: clamp(28px, 6vw, 50px);
+}
+@keyframes blink-caret{ from,to{border-color:transparent;} 50%{border-color:#b8adad;} }
+
+/* Skills */
+.skills-section{
+  padding: 0 50px; margin-bottom: 100px; color: #fff;
+}
+.skills-section h2{
+  text-align:center; font-size: 30px;
+}
+.skills-section .text{
+  text-align:center; margin-bottom: 20px;
+}
+.skills-section .cells{
+  display:flex; justify-content:center; flex-wrap: wrap; gap: 8px;
+}
+.skills-section .cell{
+  display:flex; justify-content:center; align-items:center; gap: 10px;
+  width: 220px; padding: 16px 22px; border-radius: 14px;
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,.2);
+}
+.skills-section .cell img{
+  width: 65px; height: 65px; object-fit: contain;
+}
+
+/* Flip card (Experience) */
+.flip-card{
+  background: transparent; width: 100%; max-width: 700px; height: 420px;
+  perspective: 1000px; margin: 60px auto; cursor: pointer;
+}
+.flip-card-inner{
+  position: relative; width: 100%; height: 100%; transition: transform .8s; transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner{ transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back{
+  position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+  background: #fff; border: 2px solid #ccc; border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(0,0,0,.2); padding: 24px; box-sizing: border-box; overflow-y: auto;
+}
+.flip-card-front{
+  display:flex; justify-content:center; align-items:center;
+  background: linear-gradient(to right, #8ca6db, #b993d6); color: white;
+}
+.flip-card-back{ transform: rotateY(180deg); background: #f9f9f9; color: #484d94; }
+
+/* Contact */
+.contact-section{ padding: 0 50px; margin-bottom: 120px; color: #fff; }
+.contact-section h2{ font-size: 30px; margin-bottom: 18px; }
+.contact-section .group{ display:flex; gap: 50px; align-items: flex-start; }
+.contact-section .group .text{ flex: 3; margin-top: 25px; }
+.contact-section .group form{
+  flex: 3; display:flex; flex-direction: column; gap: 12px;
+}
+.contact-section .group form input,
+.contact-section .group form textarea{
+  font-family: "Michroma"; font-size: 18px;
+  border: 2px solid rgb(58, 94, 128); background: #e7dada;
+  border-radius: 12px; padding: 14px 16px;
+}
+.contact-section .group button{
+  font-size: 20px; font-family: "Michroma"; color: white;
+  background: rgb(85, 133, 148); border: none; cursor: pointer; height: 54px;
+  border-radius: 12px;
+}
+
+/* Responsive */
+@media (max-width: 900px){
+  .hero-section{ flex-direction: column; padding: 0 24px; }
+  .contact-section .group{ flex-direction: column; }
+  nav{ padding: 0 20px; }
+
+  
+}
